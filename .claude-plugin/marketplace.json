@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "coolriots-public",
+  "description": "CoolRIOTS AI public plugin marketplace — Claude plugins we share freely with the community.",
+  "owner": {
+    "name": "CoolRIOTS AI"
+  },
+  "plugins": []
+}
