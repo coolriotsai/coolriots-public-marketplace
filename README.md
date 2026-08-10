@@ -18,15 +18,16 @@ Then **restart Claude Code**.
 
 ## Adding a plugin to this marketplace (maintainers)
 
-1. Create a plugin folder at the repo root, e.g. `my-plugin/`, containing at least
-   `.claude-plugin/plugin.json` plus its `skills/`, `commands/`, etc.
+1. Create a plugin folder at the repo root using the **`bex-` prefix**, e.g.
+   `bex-my-plugin/`, containing at least `.claude-plugin/plugin.json` (its `name`
+   must also start with `bex-`) plus its `skills/`, `commands/`, etc.
 2. Add an entry to `.claude-plugin/marketplace.json`:
 
    ```json
    {
-     "name": "my-plugin",
-     "displayName": "My Plugin",
-     "source": "./my-plugin",
+     "name": "bex-my-plugin",
+     "displayName": "BeX My Plugin",
+     "source": "./bex-my-plugin",
      "description": "What it does.",
      "author": { "name": "CoolRIOTS AI" }
    }
