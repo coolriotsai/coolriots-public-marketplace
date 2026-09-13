@@ -1,0 +1,17 @@
+{
+  "name": "acra-xbrl",
+  "version": "1.0.0",
+  "description": "ACRA Singapore XBRL filing tools — map financial statements to the official ACRA Taxonomy 2026, generate a Simplified XBRL instance, pre-flight validate it, and download the filing package. Zero server-side data retention.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://xbrlmcp001.besca.app",
+  "keywords": ["acra", "xbrl", "bizfinx", "singapore", "financial-statements", "filing", "mcp"],
+  "mcpServers": {
+    "acra-xbrl": {
+      "type": "http",
+      "url": "https://xbrlmcp001.besca.app/mcp"
+    }
+  }
+}

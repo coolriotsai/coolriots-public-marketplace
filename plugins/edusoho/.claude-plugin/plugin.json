@@ -1,0 +1,25 @@
+{
+  "name": "edusoho",
+  "version": "1.0.0",
+  "description": "EduSoho (阔知网校) LMS tools — course and classroom catalogue, syllabus, enrolment, learning progress, certificates, item-bank exercises, VIP, and gated commerce. 61 edusoho_* tools. Multi-tenant: school credentials live encrypted in Cloudflare KV and are never tool inputs.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://github.com/coolriots/BeX-Orchestration-MCP-Servers/tree/main/servers/edusoho",
+  "keywords": [
+    "edusoho",
+    "lms",
+    "e-learning",
+    "china",
+    "course",
+    "enrolment",
+    "mcp"
+  ],
+  "mcpServers": {
+    "edusoho": {
+      "type": "http",
+      "url": "https://edumcp001.besca.app/mcp"
+    }
+  }
+}

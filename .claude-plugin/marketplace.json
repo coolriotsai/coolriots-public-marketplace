@@ -1,9 +1,90 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "coolriots-public",
-  "description": "CoolRIOTS AI public plugin marketplace — Claude plugins we share freely with the community.",
   "owner": {
-    "name": "CoolRIOTS AI"
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
   },
-  "plugins": []
+  "metadata": {
+    "description": "Generic MCP connectors — each registers an independently deployed server. Credentials are supplied by the installer; nothing here is customer-specific.",
+    "version": "1.0.0",
+    "generated": "2026-09-13T07:08:06.647Z",
+    "generator": "scripts/gen-catalog.mjs"
+  },
+  "plugins": [
+    {
+      "name": "acra-xbrl",
+      "source": "./plugins/acra-xbrl",
+      "description": "ACRA Singapore XBRL filing tools — map financial statements to the official ACRA Taxonomy 2026, generate a Simplified XBRL instance, pre-flight validate it, and download the filing package. Zero server-side data retention."
+    },
+    {
+      "name": "bitrix24",
+      "source": "./plugins/bitrix24",
+      "description": "Bitrix24 Disk (company drive) tools — list storages/folders, upload & download files (base64), rename/move/copy, versions, trash, public share links, plus a generic REST escape hatch. 18 bitrix_* tools. Stateless: the Bitrix24 inbound webhook is a Worker secret (or an X-Bitrix-Webhook header); inbound /mcp is gated by a Bearer token (BITRIX_API_KEY)."
+    },
+    {
+      "name": "bitrix24-oauth",
+      "source": "./plugins/bitrix24-oauth",
+      "description": "Bitrix24 Disk — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; the server holds their tokens in a per-email Durable Object, so tool calls carry only an email/per-user API key and each user sees THEIR OWN drive. Same 18 bitrix_* Disk tools as the webhook server. One deployment per Bitrix24 portal."
+    },
+    {
+      "name": "dropbox",
+      "source": "./plugins/dropbox",
+      "description": "Dropbox (Dropbox API v2) file & folder tools — list/search, upload & download (base64), move/copy/delete, revisions & restore, shared links, account & space usage, AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP, plus a generic dropbox_rpc_call escape hatch. 20 dropbox_* tools. Stateless & persistent: the upstream Dropbox app key/secret + non-expiring refresh token are Worker secrets (or X-Dropbox-* headers), never tool inputs; inbound /mcp is gated by a Bearer token (DROPBOX_API_KEY)."
+    },
+    {
+      "name": "dropbox-oauth",
+      "source": "./plugins/dropbox-oauth",
+      "description": "Dropbox (Dropbox API v2) — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; their tokens live AES-GCM encrypted in a per-email DropboxConnection Durable Object (access tokens minted on demand), and tool calls carry only an email / per-user API key so each user sees their OWN Dropbox. Same 20 dropbox_* tools as the single-account server — files/folders, shared links, revisions, plus AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP. Browser OAuth at /connect; inbound /mcp accepts a per-user key or a master Bearer (DROPBOX_API_KEY) + email."
+    },
+    {
+      "name": "edusoho",
+      "source": "./plugins/edusoho",
+      "description": "EduSoho (阔知网校) LMS tools — course and classroom catalogue, syllabus, enrolment, learning progress, certificates, item-bank exercises, VIP, and gated commerce. 61 edusoho_* tools. Multi-tenant: school credentials live encrypted in Cloudflare KV and are never tool inputs."
+    },
+    {
+      "name": "excel-mapper",
+      "source": "./plugins/excel-mapper",
+      "description": "Layer 1 Excel sensor + query engine: ingest an .xlsx, build a workbook -> sheet -> block -> column map with header-confidence and anomaly flags, then query / read-grid / search / diff. Task-agnostic; interpretation lives in the BeX OpCode."
+    },
+    {
+      "name": "invoicenow",
+      "source": "./plugins/invoicenow",
+      "description": "Singapore GST InvoiceNow / Peppol e-invoicing via the DataPost Access Point — PINT SG UBL + SBDH generation, C5 IRAS submission (data-flow types 1A/1B/2A/2B/3A/3B), C5 activation, Check GST, and transmission status. Multi-tenant IRSP-grade."
+    },
+    {
+      "name": "office-docs",
+      "source": "./plugins/office-docs",
+      "description": "Generate Microsoft Office documents (Word .docx, PowerPoint .pptx, Excel .xlsx) and PDF from structured JSON, fill stored templates, and get a temporary download link (authenticated download-code link or presigned URL). Per-user API-key auth; files stored in Cloudflare R2 with a D1 ownership registry."
+    },
+    {
+      "name": "sgtaxcomp",
+      "source": "./plugins/sgtaxcomp",
+      "description": "Singapore corporate income tax computation tools — deterministic execution of the SG CIT Rule Book: case validation, YA parameters, income/expense classification, add-backs, capital allowances, PTE/SUTE, tax payable, CIT rebate, final TC assembly + QC. Zero server-side retention; preparation support requiring professional review."
+    },
+    {
+      "name": "talentlms",
+      "source": "./plugins/talentlms",
+      "description": "TalentLMS API tools — users, courses, enrollments, and portal statistics. 17 talentlms_* tools. Stateless: the upstream api_key and domain are passed per tool call (or defaulted from env). Inbound MCP access is gated by a Bearer token (TALENTLMS_MCP_KEY)."
+    },
+    {
+      "name": "uraspace",
+      "source": "./plugins/uraspace",
+      "description": "Singapore property information from URA SPACE by address — planning decisions (the development register: what has been erected, altered, subdivided, demolished or had its use changed), Master Plan zoning and gross plot ratio, land tenure, and land betterment charge rates. Read-only, stateless, zero retention."
+    },
+    {
+      "name": "wecom-provider",
+      "source": "./plugins/wecom-provider",
+      "description": "Multi-tenant WeCom (WeChat Work / 企业微信) tools (managed self-built model) — message members of MANY customer orgs from one deployment. Each customer creates its own self-built app; you onboard it once (creds stored AES-GCM encrypted) and its BeX/agent calls send/publish/read/directory tools scoped to that org via a per-tenant Bearer. Admin tools onboard tenants + mint keys. Ban-safety guardrails: broadcasts need confirm; per-tenant rate limit."
+    },
+    {
+      "name": "whatsapp",
+      "source": "./plugins/whatsapp",
+      "description": "WhatsApp Cloud API tools — send text and template messages, manage message templates, read inbound webhook events (incoming messages + delivery/read/failed statuses). Stateless & multi-tenant: per-number credentials ride on X-WA-* headers; nothing is stored server-side except a transient inbound-event buffer."
+    },
+    {
+      "name": "wordpress",
+      "source": "./plugins/wordpress",
+      "description": "Self-hosted WordPress over the REST API — posts, pages, media, taxonomy, Elementor page design, and deliberate publishing. Multi-site: register each site once at https://wpmcp001.besca.app/register and drive them all with one key."
+    }
+  ]
 }

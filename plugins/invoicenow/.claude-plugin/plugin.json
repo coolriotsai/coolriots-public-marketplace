@@ -1,0 +1,17 @@
+{
+  "name": "invoicenow",
+  "version": "0.1.0",
+  "description": "Singapore GST InvoiceNow / Peppol e-invoicing via the DataPost Access Point — PINT SG UBL + SBDH generation, C5 IRAS submission (data-flow types 1A/1B/2A/2B/3A/3B), C5 activation, Check GST, and transmission status. Multi-tenant IRSP-grade.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://invnowmcp001.besca.app",
+  "keywords": ["singapore", "invoicenow", "peppol", "pint-sg", "gst", "iras", "c5", "e-invoicing", "datapost", "mcp"],
+  "mcpServers": {
+    "invoicenow": {
+      "type": "http",
+      "url": "https://invnowmcp001.besca.app/mcp"
+    }
+  }
+}

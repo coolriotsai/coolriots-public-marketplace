@@ -1,0 +1,11 @@
+{
+  "name": "excel-mapper",
+  "version": "0.1.0",
+  "description": "Layer 1 Excel sensor + query engine: ingest an .xlsx, build a workbook -> sheet -> block -> column map with header-confidence and anomaly flags, then query / read-grid / search / diff. Task-agnostic; interpretation lives in the BeX OpCode.",
+  "mcpServers": {
+    "excel-mapper": {
+      "type": "http",
+      "url": "https://xlmapmcp001.besca.app/mcp"
+    }
+  }
+}

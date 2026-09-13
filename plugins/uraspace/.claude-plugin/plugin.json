@@ -1,0 +1,27 @@
+{
+  "name": "uraspace",
+  "version": "1.1.0",
+  "description": "Singapore property information from URA SPACE by address \u2014 planning decisions (the development register: what has been erected, altered, subdivided, demolished or had its use changed), Master Plan zoning and gross plot ratio, land tenure, and land betterment charge rates. Read-only, stateless, zero retention.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://uramcp001.besca.app",
+  "keywords": [
+    "singapore",
+    "ura",
+    "property",
+    "planning-decisions",
+    "master-plan",
+    "zoning",
+    "land-tenure",
+    "real-estate",
+    "mcp"
+  ],
+  "mcpServers": {
+    "uraspace": {
+      "type": "http",
+      "url": "https://uramcp001.besca.app/mcp"
+    }
+  }
+}

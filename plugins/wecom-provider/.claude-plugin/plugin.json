@@ -1,0 +1,11 @@
+{
+  "name": "wecom-provider",
+  "version": "1.0.0",
+  "description": "Multi-tenant WeCom (WeChat Work / 企业微信) tools (managed self-built model) — message members of MANY customer orgs from one deployment. Each customer creates its own self-built app; you onboard it once (creds stored AES-GCM encrypted) and its BeX/agent calls send/publish/read/directory tools scoped to that org via a per-tenant Bearer. Admin tools onboard tenants + mint keys. Ban-safety guardrails: broadcasts need confirm; per-tenant rate limit.",
+  "author": { "name": "Cool Riots Pte. Ltd.", "email": "legal@ppictech.com" },
+  "homepage": "https://wcpmcp001.besca.app",
+  "keywords": ["wecom", "wechat-work", "qiye-weixin", "企业微信", "multi-tenant", "self-built", "messaging", "mcp"],
+  "mcpServers": {
+    "wecom-provider": { "type": "http", "url": "https://wcpmcp001.besca.app/mcp" }
+  }
+}

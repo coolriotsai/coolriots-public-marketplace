@@ -1,0 +1,11 @@
+{
+  "name": "bitrix24-oauth",
+  "version": "1.0.0",
+  "description": "Bitrix24 Disk — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; the server holds their tokens in a per-email Durable Object, so tool calls carry only an email/per-user API key and each user sees THEIR OWN drive. Same 18 bitrix_* Disk tools as the webhook server. One deployment per Bitrix24 portal.",
+  "author": { "name": "Cool Riots Pte. Ltd.", "email": "philip@coolriots.com" },
+  "homepage": "https://bitrix24-oauth.besca.app",
+  "keywords": ["bitrix24", "bitrix", "disk", "drive", "files", "oauth", "multi-user", "mcp"],
+  "mcpServers": {
+    "bitrix24-oauth": { "type": "http", "url": "https://bitrix24-oauth.besca.app/mcp" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "bitrix24",
+  "version": "1.0.0",
+  "description": "Bitrix24 Disk (company drive) tools — list storages/folders, upload & download files (base64), rename/move/copy, versions, trash, public share links, plus a generic REST escape hatch. 18 bitrix_* tools. Stateless: the Bitrix24 inbound webhook is a Worker secret (or an X-Bitrix-Webhook header); inbound /mcp is gated by a Bearer token (BITRIX_API_KEY).",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://btrxmcp001.besca.app",
+  "keywords": ["bitrix24", "bitrix", "disk", "drive", "files", "storage", "crm", "mcp"],
+  "mcpServers": {
+    "bitrix24": {
+      "type": "http",
+      "url": "https://btrxmcp001.besca.app/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "dropbox",
+  "version": "1.0.0",
+  "description": "Dropbox (Dropbox API v2) file & folder tools — list/search, upload & download (base64), move/copy/delete, revisions & restore, shared links, account & space usage, AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP, plus a generic dropbox_rpc_call escape hatch. 20 dropbox_* tools. Stateless & persistent: the upstream Dropbox app key/secret + non-expiring refresh token are Worker secrets (or X-Dropbox-* headers), never tool inputs; inbound /mcp is gated by a Bearer token (DROPBOX_API_KEY).",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://dbxmcp001.besca.app",
+  "keywords": ["dropbox", "files", "storage", "drive", "cloud", "sharing", "mcp"],
+  "mcpServers": {
+    "dropbox": {
+      "type": "http",
+      "url": "https://dbxmcp001.besca.app/mcp"
+    }
+  }
+}

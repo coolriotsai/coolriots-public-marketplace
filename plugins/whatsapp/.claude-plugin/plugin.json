@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp",
+  "version": "1.0.0",
+  "description": "WhatsApp Cloud API tools — send text and template messages, manage message templates, read inbound webhook events (incoming messages + delivery/read/failed statuses). Stateless & multi-tenant: per-number credentials ride on X-WA-* headers; nothing is stored server-side except a transient inbound-event buffer.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "legal@ppictech.com"
+  },
+  "homepage": "https://wamcp001.besca.app",
+  "keywords": ["whatsapp", "cloud-api", "meta", "messaging", "templates", "webhook", "coexistence", "mcp"],
+  "mcpServers": {
+    "whatsapp": {
+      "type": "http",
+      "url": "https://wamcp001.besca.app/mcp"
+    }
+  }
+}

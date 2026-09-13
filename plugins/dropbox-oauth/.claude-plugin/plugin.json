@@ -1,0 +1,17 @@
+{
+  "name": "dropbox-oauth",
+  "version": "1.0.0",
+  "description": "Dropbox (Dropbox API v2) — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; their tokens live AES-GCM encrypted in a per-email DropboxConnection Durable Object (access tokens minted on demand), and tool calls carry only an email / per-user API key so each user sees their OWN Dropbox. Same 20 dropbox_* tools as the single-account server — files/folders, shared links, revisions, plus AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP. Browser OAuth at /connect; inbound /mcp accepts a per-user key or a master Bearer (DROPBOX_API_KEY) + email.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://dropbox-oauth.besca.app",
+  "keywords": ["dropbox", "files", "storage", "drive", "oauth", "multi-user", "transcription", "mcp"],
+  "mcpServers": {
+    "dropbox-oauth": {
+      "type": "http",
+      "url": "https://dropbox-oauth.besca.app/mcp"
+    }
+  }
+}

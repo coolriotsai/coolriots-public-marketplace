@@ -1,0 +1,12 @@
+{
+  "name": "wordpress",
+  "version": "1.0.0",
+  "description": "Self-hosted WordPress over the REST API — posts, pages, media, taxonomy, Elementor page design, and deliberate publishing. Multi-site: register each site once at https://wpmcp001.besca.app/register and drive them all with one key.",
+  "author": "Cool Riots Pte. Ltd.",
+  "mcpServers": {
+    "wordpress": {
+      "type": "http",
+      "url": "https://wpmcp001.besca.app/mcp"
+    }
+  }
+}

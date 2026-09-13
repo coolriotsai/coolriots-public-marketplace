@@ -1,0 +1,17 @@
+{
+  "name": "office-docs",
+  "version": "0.1.0",
+  "description": "Generate Microsoft Office documents (Word .docx, PowerPoint .pptx, Excel .xlsx) and PDF from structured JSON, fill stored templates, and get a temporary download link (authenticated download-code link or presigned URL). Per-user API-key auth; files stored in Cloudflare R2 with a D1 ownership registry.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://docsmcp001.besca.app",
+  "keywords": ["word", "powerpoint", "excel", "pdf", "docx", "pptx", "xlsx", "templates", "document-generation", "mcp"],
+  "mcpServers": {
+    "office-docs": {
+      "type": "http",
+      "url": "https://docsmcp001.besca.app/mcp"
+    }
+  }
+}

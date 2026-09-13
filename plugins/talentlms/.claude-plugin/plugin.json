@@ -1,0 +1,17 @@
+{
+  "name": "talentlms",
+  "version": "1.0.0",
+  "description": "TalentLMS API tools — users, courses, enrollments, and portal statistics. 17 talentlms_* tools. Stateless: the upstream api_key and domain are passed per tool call (or defaulted from env). Inbound MCP access is gated by a Bearer token (TALENTLMS_MCP_KEY).",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://talentlms.besca.app",
+  "keywords": ["talentlms", "lms", "training", "courses", "enrollments", "elearning", "mcp"],
+  "mcpServers": {
+    "talentlms": {
+      "type": "http",
+      "url": "https://talentlms.besca.app/mcp"
+    }
+  }
+}

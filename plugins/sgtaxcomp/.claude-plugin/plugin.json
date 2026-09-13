@@ -1,0 +1,17 @@
+{
+  "name": "sgtaxcomp",
+  "version": "0.1.0",
+  "description": "Singapore corporate income tax computation tools — deterministic execution of the SG CIT Rule Book: case validation, YA parameters, income/expense classification, add-backs, capital allowances, PTE/SUTE, tax payable, CIT rebate, final TC assembly + QC. Zero server-side retention; preparation support requiring professional review.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://sgtaxcompmcp001.besca.app",
+  "keywords": ["singapore", "corporate-tax", "cit", "iras", "form-c", "tax-computation", "capital-allowances", "mcp"],
+  "mcpServers": {
+    "sgtaxcomp": {
+      "type": "http",
+      "url": "https://sgtaxcompmcp001.besca.app/mcp"
+    }
+  }
+}
