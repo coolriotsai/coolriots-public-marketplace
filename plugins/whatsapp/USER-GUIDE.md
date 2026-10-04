@@ -298,7 +298,25 @@ recipients/24h); `#130429` / `#131048` are retryable. Pass `biz_opaque_callback_
 (e.g. `run42:learner7`) on any send and it's echoed back on the status — match a status to your
 own record without a separate wamid→learner map.
 
-### 6.3 Read a conversation thread
+### 6.3 Send an image-header template (image catalog)
+
+For a template whose header is an **image**, the image must be supplied on **every** send. Store
+your branded images once in the **image catalog**, then pick one by key:
+
+```
+1. whatsapp_media_library_put { key, data_base64, content_type }   → stored; returns public URL
+     (or reuse an existing one — whatsapp_media_library_list)
+2. whatsapp_messages_send_template { to, template_name, language,
+     body_params | named_body_params, header_image: "<key>" }      → returns a wamid
+```
+
+`header_image` is a catalog key; the server resolves it to its public `/media/<key>` URL for
+WhatsApp to fetch. Instead of a key you may pass `header_image_link` (any public image URL) or
+`header_image_id` (a Cloud API media id). In `send_template_bulk`, set `header_image` once for the
+whole run (or per recipient). The image is chosen **per send**, so one template can go out with
+different images. (Available on instances configured with a media bucket — e.g. `bexcustomer`.)
+
+### 6.4 Read a conversation thread
 
 `whatsapp_messages_get_conversation { contact }` merges **inbound** messages with **outbound
 echoes** — human-agent replies sent from the WhatsApp Business App on a **coexistence** number
@@ -388,6 +406,9 @@ template tools also need `X-WA-WABA-Id` (callback tools need only `X-WA-Phone-Nu
 | Inbound | `whatsapp_events_get` | Pull buffered **inbound** messages for a number |
 | Inbound | `whatsapp_messages_get_conversation` | Thread for a contact: inbound + Business-App agent echoes, time-ordered |
 | Media | `whatsapp_media_get` | Resolve a media id → metadata + short-lived download URL |
+| Image catalog | `whatsapp_media_library_put` | Store an image (base64) for image-header templates; returns its public `/media/<key>` URL |
+| Image catalog | `whatsapp_media_library_list` | List stored catalog images (key, size, type, URL) |
+| Image catalog | `whatsapp_media_library_delete` | Remove a catalog image by key |
 | Push | `whatsapp_callback_register` | Register a push callback (POST each change to your URL) |
 | Push | `whatsapp_callback_get` | Show the current callback (url, has_secret, registered_at) |
 | Push | `whatsapp_callback_unregister` | Remove the callback, revert to polling |

@@ -42,6 +42,9 @@ number's credentials in `X-WA-*` headers (configured in the MCP client).
 2. **Template** (cold start):
    `whatsapp_messages_send_template { to, template_name, language, body_params: [...] }`
    where `body_params` fill `{{1}},{{2}}...` in order.
+3. **Image-header template:** add `header_image: "<key>"` — an image from the catalog
+   (`whatsapp_media_library_put` / `_list` to manage it), or `header_image_link` (any public URL) /
+   `header_image_id` (media id). The image is chosen per send. (Catalog on enabled instances only.)
 
 ## "Did it arrive?"
 

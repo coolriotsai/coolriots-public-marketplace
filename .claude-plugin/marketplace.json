@@ -7,7 +7,7 @@
   "metadata": {
     "description": "Generic MCP connectors — each registers an independently deployed server. Credentials are supplied by the installer; nothing here is customer-specific.",
     "version": "1.0.0",
-    "generated": "2026-09-13T07:08:06.647Z",
+    "generated": "2026-10-04T15:46:49.239Z",
     "generator": "scripts/gen-catalog.mjs"
   },
   "plugins": [
@@ -29,12 +29,12 @@
     {
       "name": "dropbox",
       "source": "./plugins/dropbox",
-      "description": "Dropbox (Dropbox API v2) file & folder tools — list/search, upload & download (base64), move/copy/delete, revisions & restore, shared links, account & space usage, AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP, plus a generic dropbox_rpc_call escape hatch. 20 dropbox_* tools. Stateless & persistent: the upstream Dropbox app key/secret + non-expiring refresh token are Worker secrets (or X-Dropbox-* headers), never tool inputs; inbound /mcp is gated by a Bearer token (DROPBOX_API_KEY)."
+      "description": "Dropbox (Dropbox API v2) file & folder tools — list/search, upload & download (base64), move/copy/delete, revisions & restore, shared links, account & space usage, AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP, plus a generic dropbox_rpc_call escape hatch. 23 dropbox_* tools. Stateless & persistent: the upstream Dropbox app key/secret + non-expiring refresh token are Worker secrets (or X-Dropbox-* headers), never tool inputs; inbound /mcp is gated by a Bearer token (DROPBOX_API_KEY)."
     },
     {
       "name": "dropbox-oauth",
       "source": "./plugins/dropbox-oauth",
-      "description": "Dropbox (Dropbox API v2) — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; their tokens live AES-GCM encrypted in a per-email DropboxConnection Durable Object (access tokens minted on demand), and tool calls carry only an email / per-user API key so each user sees their OWN Dropbox. Same 20 dropbox_* tools as the single-account server — files/folders, shared links, revisions, plus AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP. Browser OAuth at /connect; inbound /mcp accepts a per-user key or a master Bearer (DROPBOX_API_KEY) + email."
+      "description": "Dropbox (Dropbox API v2) — stateful, multi-user (per-user OAuth). Each user logs in once via a hosted browser flow; their tokens live AES-GCM encrypted in a per-email DropboxConnection Durable Object (access tokens minted on demand), and tool calls carry only an email / per-user API key so each user sees their OWN Dropbox. Same 23 dropbox_* tools as the single-account server — files/folders, shared links, revisions, plus AI transcription (get_transcript) & document→Markdown/OCR (get_markdown) bridged to Dropbox's official MCP. Browser OAuth at /connect; inbound /mcp accepts a per-user key or a master Bearer (DROPBOX_API_KEY) + email."
     },
     {
       "name": "edusoho",
@@ -62,9 +62,19 @@
       "description": "Singapore corporate income tax computation tools — deterministic execution of the SG CIT Rule Book: case validation, YA parameters, income/expense classification, add-backs, capital allowances, PTE/SUTE, tax payable, CIT rebate, final TC assembly + QC. Zero server-side retention; preparation support requiring professional review."
     },
     {
+      "name": "stock-media",
+      "source": "./plugins/stock-media",
+      "description": "Royalty-free stock media search — images & video from Pexels and Pixabay, full music tracks from Jamendo, and sound effects from Freesound, all normalised to one result shape with directly hotlinkable URLs plus licence/attribution. Ideal upstream for video generation (feed a result url straight into Synthesia asset upload / template variables). Stateless; multi-provider keys as Worker secrets (overridable per request via X-<Provider>-Key); Bearer-gated /mcp."
+    },
+    {
+      "name": "synthesia",
+      "source": "./plugins/synthesia",
+      "description": "Synthesia AI video generation — create videos from a script or a published template, poll render status, list/retrieve/update/delete videos, browse templates, upload image/video assets, and read the credit balance. Async render model (create → poll); test videos are free. Stateless & multi-tenant: the Synthesia workspace key rides on a per-request X-Synthesia-Key header (never a tool argument)."
+    },
+    {
       "name": "talentlms",
       "source": "./plugins/talentlms",
-      "description": "TalentLMS API tools — users, courses, enrollments, and portal statistics. 17 talentlms_* tools. Stateless: the upstream api_key and domain are passed per tool call (or defaulted from env). Inbound MCP access is gated by a Bearer token (TALENTLMS_MCP_KEY)."
+      "description": "TalentLMS API tools — users, courses, enrollments and progress, groups, branches, categories, learning paths, reporting, and portal statistics. 49 talentlms_* tools. Multi-tenant: each inbound Bearer token maps to one tenant whose TalentLMS domain + api_key live encrypted in KV, so credentials are never tool inputs and a token only reaches its own portal. Tenants are provisioned by an admin key."
     },
     {
       "name": "uraspace",

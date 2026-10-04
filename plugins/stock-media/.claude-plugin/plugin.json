@@ -1,0 +1,29 @@
+{
+  "name": "stock-media",
+  "version": "1.0.0",
+  "description": "Royalty-free stock media search — images & video from Pexels and Pixabay, full music tracks from Jamendo, and sound effects from Freesound, all normalised to one result shape with directly hotlinkable URLs plus licence/attribution. Ideal upstream for video generation (feed a result url straight into Synthesia asset upload / template variables). Stateless; multi-provider keys as Worker secrets (overridable per request via X-<Provider>-Key); Bearer-gated /mcp.",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://stockmcp001.besca.app",
+  "keywords": [
+    "stock-media",
+    "royalty-free",
+    "stock-photos",
+    "stock-video",
+    "music",
+    "sound-effects",
+    "pexels",
+    "pixabay",
+    "jamendo",
+    "freesound",
+    "mcp"
+  ],
+  "mcpServers": {
+    "stock-media": {
+      "type": "http",
+      "url": "https://stockmcp001.besca.app/mcp"
+    }
+  }
+}

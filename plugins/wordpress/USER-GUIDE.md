@@ -76,10 +76,11 @@ Some hosts challenge requests coming from datacenter IP ranges before they ever 
 WordPress. **SiteGround's Anti-Bot AI** does this, and because this server runs on
 Cloudflare it always calls from such a range.
 
-It is easy to misread, because the challenge returns **HTTP 200** with an HTML redirect
-to `/.well-known/sgcaptcha/` — nothing looks like an error, the body simply is not JSON.
-Registration fails with `host_bot_challenge`, which names the cause rather than blaming
-your credentials.
+This takes two forms. SiteGround's CAPTCHA returns **HTTP 200** with an HTML redirect to
+`/.well-known/sgcaptcha/` — nothing looks like an error, the body simply is not JSON —
+and registration fails with `host_bot_challenge`. Other hosts return a plain **403** to
+the datacenter IP, which makes `/wp-json` look like no REST API (`rest_api_disabled`).
+Either way the message names the cause rather than blaming your credentials.
 
 Two ways forward:
 
@@ -89,7 +90,8 @@ Two ways forward:
 2. **Use a fixed-IP relay.** An operator runs the small relay in
    `servers/wordpress/egress` on a box with a static IP the host tolerates, and marks
    your site `egress: "relay"`. Registration detects this automatically: if the direct
-   attempt is challenged and a relay is configured, it retries through the relay and
+   attempt is blocked (a CAPTCHA, or a 403 on the server's datacenter IP) and a relay is
+   configured, it retries through the relay and
    records the site accordingly.
 
 Relaying is **per site**, never global — otherwise every tenant's traffic would cross one
@@ -386,3 +388,9 @@ Branch on `error.reason`, never on the prose.
 | `wp_elementor_get` | Read a page's layout as a structural outline |
 | `wp_elementor_set` | Replace a page's layout. Verified by reading it back |
 | `wp_elementor_page_create` | Create a new draft page and design it in one call |
+
+**Page template.** `wp_content_create`, `wp_content_update` and `wp_elementor_page_create`
+take an optional `template`: `elementor_header_footer` (Full Width — keeps the theme
+header and footer but drops the sidebar and goes edge to edge), `elementor_canvas`
+(blank — no header, footer or sidebar), or empty for the theme default. Use it to turn a
+page into a proper landing page.

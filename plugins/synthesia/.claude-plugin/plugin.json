@@ -1,0 +1,25 @@
+{
+  "name": "synthesia",
+  "version": "1.0.0",
+  "description": "Synthesia AI video generation — create videos from a script or a published template, poll render status, list/retrieve/update/delete videos, browse templates, upload image/video assets, and read the credit balance. Async render model (create → poll); test videos are free. Stateless & multi-tenant: the Synthesia workspace key rides on a per-request X-Synthesia-Key header (never a tool argument).",
+  "author": {
+    "name": "Cool Riots Pte. Ltd.",
+    "email": "philip@coolriots.com"
+  },
+  "homepage": "https://synthmcp001.besca.app",
+  "keywords": [
+    "synthesia",
+    "ai-video",
+    "avatar",
+    "text-to-video",
+    "video-generation",
+    "templates",
+    "mcp"
+  ],
+  "mcpServers": {
+    "synthesia": {
+      "type": "http",
+      "url": "https://synthmcp001.besca.app/mcp"
+    }
+  }
+}

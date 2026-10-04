@@ -5,7 +5,7 @@ description: How to use the Dropbox MCP tools — list/search files & folders, u
 
 # Dropbox — tool guide
 
-This server wraps the **Dropbox API v2** and exposes 18 `dropbox_*` tools. The connection is
+This server wraps the **Dropbox API v2** and exposes 23 `dropbox_*` tools. The connection is
 **persistent**: the server holds a non-expiring refresh token and mints access tokens itself, so you
 never handle Dropbox credentials.
 
@@ -28,6 +28,11 @@ never handle Dropbox credentials.
 **Browse** → `dropbox_list_folder` with `path:""` for the root; pass `recursive:true` to walk the
 tree, or page with the returned `cursor` (call again with just `cursor`).
 
+**Browse a shared FOLDER link** (someone else's, or public — without adding it to the account) →
+`dropbox_list_folder` with `shared_link_url:"<folder link>"`; then `path` is relative to the link
+root (`""` = top level, `/Sub` traverses deeper), and `cursor` pages within the link. Download a file
+you find inside with `dropbox_get_shared_link_file` (`url` + that file's `path`).
+
 **Find a file** → `dropbox_search` with a `query` (optionally scoped by `path`). Returns metadata
 entries; take `path_lower` or `id` from a match to act on it.
 
@@ -43,7 +48,15 @@ get a ~4h direct-download URL.
 
 **Versioning** → `dropbox_list_revisions` then `dropbox_restore` with a `rev` to roll back.
 
+**Import a URL / grab a shared-link file into the account** → `dropbox_save_url` with a `path` and a
+public `url` fetches it **server-side** (no size limit, nothing streams through the client). This is
+how to transcribe a video that lives in a shared folder link: `dropbox_save_url` the file (append
+`?dl=1` to the link) into the account, then `dropbox_get_transcript` on the saved path (get_transcript
+can't read a shared-link file directly). Delete the temp copy afterward with `dropbox_delete`.
+
 **Share** → `dropbox_create_shared_link` returns a public URL (append `?dl=1` for a forced download).
+
+**Pull data from a shared link (incl. links others sent you)** → `dropbox_get_shared_link_metadata` reads a link's name/type/size; `dropbox_get_shared_link_file` downloads its bytes (base64). For a link to a folder, pass `path` to pick one file inside it; use `link_password` for protected links.
 It returns the existing link if one already exists. `dropbox_list_shared_links` /
 `dropbox_revoke_shared_link` manage them.
 

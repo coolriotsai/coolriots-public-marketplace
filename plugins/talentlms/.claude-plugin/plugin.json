@@ -1,7 +1,7 @@
 {
   "name": "talentlms",
-  "version": "1.0.0",
-  "description": "TalentLMS API tools — users, courses, enrollments, and portal statistics. 17 talentlms_* tools. Stateless: the upstream api_key and domain are passed per tool call (or defaulted from env). Inbound MCP access is gated by a Bearer token (TALENTLMS_MCP_KEY).",
+  "version": "2.0.0",
+  "description": "TalentLMS API tools — users, courses, enrollments and progress, groups, branches, categories, learning paths, reporting, and portal statistics. 49 talentlms_* tools. Multi-tenant: each inbound Bearer token maps to one tenant whose TalentLMS domain + api_key live encrypted in KV, so credentials are never tool inputs and a token only reaches its own portal. Tenants are provisioned by an admin key.",
   "author": {
     "name": "Cool Riots Pte. Ltd.",
     "email": "philip@coolriots.com"
